@@ -4,7 +4,9 @@
 
 > **Aggiornamento automatico del 2026-10-31:** rilevate **2 nuove vulnerabilità** di gravità ALTA verificate (GHSA + NVD + advisory del progetto): `follow-redirects` 1.16.1 (prod, `client/package-lock.json`, `package-lock.json`): GHSA-mrwp-f3q8-3g9p, corretta in **1.16.2**; `joi` 18.3.0 (dev, `package-lock.json`): GHSA-4528-x5fx-h6hg, corretta in **18.3.1**. Le altre voci non sono cambiate.
 
-Ultimo controllo: **2026-11-30** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-01:** rilevata **una nuova vulnerabilità** di gravità ALTA o CRITICA verificata (GHSA + NVD + advisory del progetto): `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-ghv9-86vm-4v8m / CVE-2026-137199 (CVSS 9.2), corrette in **7.1.0**. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-01** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -51,6 +53,7 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `postcss` | 8.5.6 | dev | 2 | ALTA (7.5) | 8.5.18 | risolto (2026-10-26) – ora 8.5.31 |
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
+| `cross-spawn` | 7.0.6 | dev | 1 | CRITICA (9.2) | 7.1.0 | aperto |
 
 ## Dettaglio
 
@@ -998,3 +1001,18 @@ File: `package-lock.json`
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-4528-x5fx-h6hg) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-118772) · [Progetto](https://github.com/hapijs/joi/security/advisories/GHSA-4528-x5fx-h6hg)
   - Rilevata il: 2026-10-31
   - Stato: aperto
+
+### `cross-spawn` 7.0.6 (dev)
+
+File: `client/package-lock.json`, `package-lock.json`
+
+**Azione consigliata:** aggiornare `cross-spawn` almeno a **7.1.0** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o usare `overrides` in package.json), rigenerare il lockfile e rieseguire build e test.
+
+- **GHSA-ghv9-86vm-4v8m** / CVE-2026-137199 — gravità CRITICA (CVSS 9.2)
+  - Problema: cross-spawn: Command injection on Windows when spawning batch files
+  - Impatto: solo su Windows: quando tramite `cross-spawn` si avvia un file batch (`.bat`/`.cmd`, ad esempio `npm.cmd`) che inoltra gli argomenti, un argomento non fidato costruito ad arte può uscire dalle virgolette ed eseguire comandi arbitrari. Su Linux e macOS (server, container, CI Linux) non si applica; rilevante solo per chi sviluppa o compila su Windows passando input non fidati.
+  - Versione corretta: 7.1.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137199) · [Progetto](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
+  - Rilevata il: 2026-12-01
+  - Stato: aperto
+
