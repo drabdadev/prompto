@@ -6,7 +6,9 @@
 
 > **Aggiornamento automatico del 2026-12-01:** rilevata **una nuova vulnerabilità** di gravità ALTA o CRITICA verificata (GHSA + NVD + advisory del progetto): `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-ghv9-86vm-4v8m / CVE-2026-137199 (CVSS 9.2), corrette in **7.1.0**. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-01** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-02:** rilevate **17 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): 17 advisory (CVSS 7.1–7.2, elenco nel dettaglio), corrette in **8.0.2**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-02** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -54,6 +56,7 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
 | `cross-spawn` | 7.0.6 | dev | 1 | CRITICA (9.2) | 7.1.0 | aperto |
+| `tar` | 7.5.22 | dev | 17 | ALTA (7.2) | 8.0.2 | aperto |
 
 ## Dettaglio
 
@@ -1014,5 +1017,147 @@ File: `client/package-lock.json`, `package-lock.json`
   - Versione corretta: 7.1.0
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137199) · [Progetto](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
   - Rilevata il: 2026-12-01
+  - Stato: aperto
+
+### `tar` 7.5.22 (dev)
+
+File: `package-lock.json`
+
+**Azione consigliata:** aggiornare `tar` almeno a **8.0.2** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o usare `overrides` in package.json), rigenerare il lockfile e rieseguire build e test. Il rischio pratico è più basso perché il pacchetto è usato solo in sviluppo/build.
+
+- **GHSA-25mm-r35j-6hgm** / CVE-2026-140252 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar UnpackSync never completes sync-stream extraction after any failing entry
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può bloccare l'estrazione, mandare in crash il processo o esaurire memoria/CPU. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-25mm-r35j-6hgm) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140252)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-3wwj-8j6r-q339** / CVE-2026-140250 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Symlink containment bypass via chained symlinks
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-3wwj-8j6r-q339) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140250)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-4pf9-5fpx-xmr6** / CVE-2026-140249 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-4pf9-5fpx-xmr6) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140249)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-6wwr-g865-f46r** / CVE-2026-140248 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Nested symlink target can escape node-tar extraction root
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-6wwr-g865-f46r) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140248)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-72fp-85cc-g945** / CVE-2026-140241 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può bloccare l'estrazione, mandare in crash il processo o esaurire memoria/CPU. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-72fp-85cc-g945) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140241)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-7c32-79xj-j3jp** / CVE-2026-140240 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può bloccare l'estrazione, mandare in crash il processo o esaurire memoria/CPU. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.2
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-7c32-79xj-j3jp) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140240)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-98v3-7xjr-fg83** / CVE-2026-140251 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical ancestor/descendant
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può bloccare l'estrazione, mandare in crash il processo o esaurire memoria/CPU. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-98v3-7xjr-fg83) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140251)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-ffhw-4r4q-5cwv** / CVE-2026-140239 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser
+  - Impatto: un archivio tar costruito ad arte può falsificare nome, percorso, dimensione o altri attributi delle voci (header PAX/GNU), con possibili file scritti in posizioni non previste o differenze rispetto a quanto vedono altri strumenti di controllo. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-ffhw-4r4q-5cwv) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140239)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-gvrf-jx37-rjv5** / CVE-2026-140247 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Symlink linkpath escape check is lexical ('..' after an in-archive symlink)
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-gvrf-jx37-rjv5) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140247)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-hqgx-p3r3-2cfg** / CVE-2026-140246 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via backslashes
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-hqgx-p3r3-2cfg) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140246)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-jmj2-9c5q-vw73** / CVE-2026-140245 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-jmj2-9c5q-vw73) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140245)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-mhqm-9wj8-w7r4** / CVE-2026-140244 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)
+  - Impatto: estraendo un archivio tar non fidato, un link simbolico costruito ad arte può puntare fuori dalla cartella di estrazione: se l'applicazione poi legge, copia o scrive i file estratti può accedere a file esterni a quella cartella. Rilevante solo se si estraggono archivi provenienti da fonti non fidate.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140244)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-mpg7-vg3p-wc3m** / CVE-2026-140238 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery
+  - Impatto: un archivio tar costruito ad arte può falsificare nome, percorso, dimensione o altri attributi delle voci (header PAX/GNU), con possibili file scritti in posizioni non previste o differenze rispetto a quanto vedono altri strumenti di controllo. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-mpg7-vg3p-wc3m) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140238)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-ph3c-p786-j4rp** / CVE-2026-140242 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può bloccare l'estrazione, mandare in crash il processo o esaurire memoria/CPU. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 7.5.24
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-ph3c-p786-j4rp) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140242)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-qv2w-fc3h-pm27** / CVE-2026-140236 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries
+  - Impatto: un archivio tar costruito ad arte può falsificare nome, percorso, dimensione o altri attributi delle voci (header PAX/GNU), con possibili file scritti in posizioni non previste o differenze rispetto a quanto vedono altri strumenti di controllo. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-qv2w-fc3h-pm27) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140236)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-rgjp-p5j7-w36x** / CVE-2026-140235 — gravità ALTA (CVSS 7.2)
+  - Problema: node-tar parses PAX extended headers by newline-splitting instead of length-delimiting
+  - Impatto: un archivio tar costruito ad arte può falsificare nome, percorso, dimensione o altri attributi delle voci (header PAX/GNU), con possibili file scritti in posizioni non previste o differenze rispetto a quanto vedono altri strumenti di controllo. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-rgjp-p5j7-w36x) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140235)
+  - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-wpwg-r92p-fjjh** / CVE-2026-140234 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials
+  - Impatto: un archivio tar costruito ad arte può falsificare nome, percorso, dimensione o altri attributi delle voci (header PAX/GNU), con possibili file scritti in posizioni non previste o differenze rispetto a quanto vedono altri strumenti di controllo. Rilevante solo se si elaborano archivi non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-wpwg-r92p-fjjh) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140234)
+  - Rilevata il: 2026-12-02
   - Stato: aperto
 
