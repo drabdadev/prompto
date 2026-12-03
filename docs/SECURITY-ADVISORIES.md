@@ -8,7 +8,9 @@
 
 > **Aggiornamento automatico del 2026-12-02:** rilevate **17 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): 17 advisory (CVSS 7.1–7.2, elenco nel dettaglio), corrette in **8.0.2**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-02** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-03:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-9hmx-4f52-v64x / CVE-2026-140231 (CVSS 7.1), GHSA-xm6h-2993-3ch9 / CVE-2026-140230 (CVSS 7.1), corrette in **8.0.0**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-03** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -56,7 +58,7 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
 | `cross-spawn` | 7.0.6 | dev | 1 | CRITICA (9.2) | 7.1.0 | aperto |
-| `tar` | 7.5.22 | dev | 17 | ALTA (7.2) | 8.0.2 | aperto |
+| `tar` | 7.5.22 | dev | 19 | ALTA (7.2) | 8.0.2 | aperto |
 
 ## Dettaglio
 
@@ -1159,5 +1161,21 @@ File: `package-lock.json`
   - Versione corretta: 8.0.0
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-wpwg-r92p-fjjh) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140234)
   - Rilevata il: 2026-12-02
+  - Stato: aperto
+
+- **GHSA-9hmx-4f52-v64x** / CVE-2026-140231 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può far consumare memoria in modo incontrollato (OOM) e terminare il processo. Rilevante solo se si elaborano archivi tar non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-9hmx-4f52-v64x) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140231)
+  - Rilevata il: 2026-12-03
+  - Stato: aperto
+
+- **GHSA-xm6h-2993-3ch9** / CVE-2026-140230 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può far consumare memoria in modo incontrollato (OOM) e terminare il processo. Rilevante solo se si elaborano archivi tar non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-xm6h-2993-3ch9) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140230)
+  - Rilevata il: 2026-12-03
   - Stato: aperto
 
