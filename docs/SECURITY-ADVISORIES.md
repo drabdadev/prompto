@@ -10,7 +10,9 @@
 
 > **Aggiornamento automatico del 2026-12-03:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-9hmx-4f52-v64x / CVE-2026-140231 (CVSS 7.1), GHSA-xm6h-2993-3ch9 / CVE-2026-140230 (CVSS 7.1), corrette in **8.0.0**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-03** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-04:** rilevata **una nuova vulnerabilità** di gravità ALTA verificata (GitHub Advisory Database + NVD): `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-m6qr-m48x-3xhh / CVE-2026-137198 (CVSS 8.3), corretta in **7.1.0**. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows tramite `cmd.exe` con argomenti non fidati. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-04** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -57,7 +59,7 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `postcss` | 8.5.6 | dev | 2 | ALTA (7.5) | 8.5.18 | risolto (2026-10-26) – ora 8.5.31 |
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
-| `cross-spawn` | 7.0.6 | dev | 1 | CRITICA (9.2) | 7.1.0 | aperto |
+| `cross-spawn` | 7.0.6 | dev | 2 | CRITICA (9.2) | 7.1.0 | aperto |
 | `tar` | 7.5.22 | dev | 19 | ALTA (7.2) | 8.0.2 | aperto |
 
 ## Dettaglio
@@ -1020,6 +1022,15 @@ File: `client/package-lock.json`, `package-lock.json`
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137199) · [Progetto](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
   - Rilevata il: 2026-12-01
   - Stato: aperto
+
+- **GHSA-m6qr-m48x-3xhh** / CVE-2026-137198 — gravità ALTA (CVSS 8.3)
+  - Problema: cross-spawn: Argument injection on Windows via backslashes before a double quote
+  - Impatto: Solo su Windows: quando un comando viene eseguito tramite `cmd.exe`, argomenti non fidati con barre rovesciate prima di un doppio apice possono chiudere l'apice e iniettare argomenti aggiuntivi nel comando. Non rilevante su Linux/macOS né se gli argomenti passati non provengono da input esterno.
+  - Versione corretta: 7.1.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137198)
+  - Rilevata il: 2026-12-04
+  - Stato: aperto
+
 
 ### `tar` 7.5.22 (dev)
 
