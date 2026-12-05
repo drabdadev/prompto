@@ -12,7 +12,7 @@
 
 > **Aggiornamento automatico del 2026-12-04:** rilevata **una nuova vulnerabilità** di gravità ALTA verificata (GitHub Advisory Database + NVD): `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-m6qr-m48x-3xhh / CVE-2026-137198 (CVSS 8.3), corretta in **7.1.0**. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows tramite `cmd.exe` con argomenti non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-04** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+Ultimo controllo: **2026-12-05** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
