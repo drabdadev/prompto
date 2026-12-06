@@ -12,7 +12,9 @@
 
 > **Aggiornamento automatico del 2026-12-04:** rilevata **una nuova vulnerabilità** di gravità ALTA verificata (GitHub Advisory Database + NVD): `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-m6qr-m48x-3xhh / CVE-2026-137198 (CVSS 8.3), corretta in **7.1.0**. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows tramite `cmd.exe` con argomenti non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-05** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-06:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-9239-v992-p74f / CVE-2026-140229 (CVSS 7.1), corretta in **8.0.0**; `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-w3gc-668g-rf8f / CVE-2026-137197 (CVSS 8.1), corretta in **7.1.1**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows tramite `cmd.exe` con argomenti non fidati. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-06** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -59,8 +61,8 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `postcss` | 8.5.6 | dev | 2 | ALTA (7.5) | 8.5.18 | risolto (2026-10-26) – ora 8.5.31 |
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
-| `cross-spawn` | 7.0.6 | dev | 2 | CRITICA (9.2) | 7.1.0 | aperto |
-| `tar` | 7.5.22 | dev | 19 | ALTA (7.2) | 8.0.2 | aperto |
+| `cross-spawn` | 7.0.6 | dev | 3 | CRITICA (9.2) | 7.1.1 | aperto |
+| `tar` | 7.5.22 | dev | 20 | ALTA (7.2) | 8.0.2 | aperto |
 
 ## Dettaglio
 
@@ -1013,7 +1015,7 @@ File: `package-lock.json`
 
 File: `client/package-lock.json`, `package-lock.json`
 
-**Azione consigliata:** aggiornare `cross-spawn` almeno a **7.1.0** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o usare `overrides` in package.json), rigenerare il lockfile e rieseguire build e test.
+**Azione consigliata:** aggiornare `cross-spawn` almeno a **7.1.1** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o usare `overrides` in package.json), rigenerare il lockfile e rieseguire build e test.
 
 - **GHSA-ghv9-86vm-4v8m** / CVE-2026-137199 — gravità CRITICA (CVSS 9.2)
   - Problema: cross-spawn: Command injection on Windows when spawning batch files
@@ -1029,6 +1031,14 @@ File: `client/package-lock.json`, `package-lock.json`
   - Versione corretta: 7.1.0
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137198)
   - Rilevata il: 2026-12-04
+  - Stato: aperto
+
+- **GHSA-w3gc-668g-rf8f** / CVE-2026-137197 — gravità ALTA (CVSS 8.1)
+  - Problema: cross-spawn: Command injection on Windows when the command is not a plain program name or path
+  - Impatto: Solo su Windows: se il comando eseguito tramite `cmd.exe` non è un semplice nome di programma o percorso (contiene apici, delimitatori, spazi finali ecc.), argomenti non fidati possono portare all'iniezione di comandi arbitrari. Non rilevante su Linux/macOS né se gli argomenti passati non provengono da input esterno.
+  - Versione corretta: 7.1.1
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-w3gc-668g-rf8f) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137197)
+  - Rilevata il: 2026-12-06
   - Stato: aperto
 
 
@@ -1188,5 +1198,13 @@ File: `package-lock.json`
   - Versione corretta: 8.0.0
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-xm6h-2993-3ch9) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140230)
   - Rilevata il: 2026-12-03
+  - Stato: aperto
+
+- **GHSA-9239-v992-p74f** / CVE-2026-140229 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio
+  - Impatto: Denial of Service: un archivio tar compresso costruito ad arte (anche di poche decine di KB) può far allocare memoria in modo incontrollato prima che scatti il limite `maxDecompressionRatio`, terminando il processo. Rilevante solo se si elaborano archivi tar non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-9239-v992-p74f) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140229)
+  - Rilevata il: 2026-12-06
   - Stato: aperto
 
