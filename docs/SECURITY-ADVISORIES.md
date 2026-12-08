@@ -14,7 +14,9 @@
 
 > **Aggiornamento automatico del 2026-12-06:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-9239-v992-p74f / CVE-2026-140229 (CVSS 7.1), corretta in **8.0.0**; `cross-spawn` 7.0.6 (dev, `client/package-lock.json`, `package-lock.json`): GHSA-w3gc-668g-rf8f / CVE-2026-137197 (CVSS 8.1), corretta in **7.1.1**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. La vulnerabilità di `cross-spawn` riguarda solo l'esecuzione su Windows tramite `cmd.exe` con argomenti non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-07** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-08:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-343g-5v7x-x325 / CVE-2026-140118 (CVSS 7.1), GHSA-5qxq-cgm8-6j7r / CVE-2026-140119 (CVSS 7.1), corrette in **8.0.0**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
+
+Ultimo controllo: **2026-12-08** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -62,7 +64,7 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 | `follow-redirects` | 1.16.1 | prod | 1 | ALTA (8.2) | 1.16.2 | aperto |
 | `joi` | 18.3.0 | dev | 1 | ALTA (7.5) | 18.3.1 | aperto |
 | `cross-spawn` | 7.0.6 | dev | 3 | CRITICA (9.2) | 7.1.1 | aperto |
-| `tar` | 7.5.22 | dev | 20 | ALTA (7.2) | 8.0.2 | aperto |
+| `tar` | 7.5.22 | dev | 22 | ALTA (7.2) | 8.0.2 | aperto |
 
 ## Dettaglio
 
@@ -1206,5 +1208,21 @@ File: `package-lock.json`
   - Versione corretta: 8.0.0
   - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-9239-v992-p74f) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140229)
   - Rilevata il: 2026-12-06
+  - Stato: aperto
+
+- **GHSA-343g-5v7x-x325** / CVE-2026-140118 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può far consumare memoria in modo incontrollato (OOM) e terminare il processo. Rilevante solo se si elaborano archivi tar non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-343g-5v7x-x325) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140118)
+  - Rilevata il: 2026-12-08
+  - Stato: aperto
+
+- **GHSA-5qxq-cgm8-6j7r** / CVE-2026-140119 — gravità ALTA (CVSS 7.1)
+  - Problema: node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS
+  - Impatto: Denial of Service: un archivio tar costruito ad arte può far consumare memoria in modo incontrollato (OOM) e terminare il processo. Rilevante solo se si elaborano archivi tar non fidati.
+  - Versione corretta: 8.0.0
+  - Fonti verificate: [GHSA](https://github.com/advisories/GHSA-5qxq-cgm8-6j7r) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140119)
+  - Rilevata il: 2026-12-08
   - Stato: aperto
 
