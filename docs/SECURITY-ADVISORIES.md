@@ -16,7 +16,7 @@
 
 > **Aggiornamento automatico del 2026-12-08:** rilevate **2 nuove vulnerabilità** di gravità ALTA o CRITICA verificate (GitHub Advisory Database + NVD): `tar` 7.5.22 (dev, `package-lock.json`): GHSA-343g-5v7x-x325 / CVE-2026-140118 (CVSS 7.1), GHSA-5qxq-cgm8-6j7r / CVE-2026-140119 (CVSS 7.1), corrette in **8.0.0**. Le vulnerabilità di `tar` sono sfruttabili solo estraendo o elaborando archivi tar non fidati. Nessun'altra voce è cambiata.
 
-Ultimo controllo: **2026-12-08** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+Ultimo controllo: **2026-12-09** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
