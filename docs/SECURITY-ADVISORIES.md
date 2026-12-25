@@ -20,7 +20,7 @@
 > **Aggiornamento automatico del 2026-12-12:** rilevata **una nuova vulnerabilità** CRITICA verificata (GitHub Security Advisory + NVD + catalogo CISA KEV, aggiunta il 2026-12-11): GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (CVSS 9.1), RCE sul dev server di `vite`. Versioni installate e correzioni: `vite` 6.4.5 → **6.4.6**. Nessun'altra voce è cambiata.
 > **Aggiornamento automatico del 2026-12-24:** rilevate **1 nuova vulnerabilità** di gravità ALTA verificate (GitHub Advisory Database + NVD): `axios` 1.20.0 (prod, `client/package-lock.json`, `package-lock.json (dev)`): GHSA-6746-99mh-37fc / CVE-2026-139876, corretta in **1.21.0**. Le altre voci non sono cambiate.
 
-Ultimo controllo: **2026-12-24** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+Ultimo controllo: **2026-12-25** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
