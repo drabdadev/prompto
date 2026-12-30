@@ -20,7 +20,9 @@
 > **Aggiornamento automatico del 2026-12-12:** rilevata **una nuova vulnerabilità** CRITICA verificata (GitHub Security Advisory + NVD + catalogo CISA KEV, aggiunta il 2026-12-11): GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (CVSS 9.1), RCE sul dev server di `vite`. Versioni installate e correzioni: `vite` 6.4.5 → **6.4.6**. Nessun'altra voce è cambiata.
 > **Aggiornamento automatico del 2026-12-24:** rilevate **1 nuova vulnerabilità** di gravità ALTA verificate (GitHub Advisory Database + NVD): `axios` 1.20.0 (prod, `client/package-lock.json`, `package-lock.json (dev)`): GHSA-6746-99mh-37fc / CVE-2026-139876, corretta in **1.21.0**. Le altre voci non sono cambiate.
 
-Ultimo controllo: **2026-12-29** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
+> **Aggiornamento automatico del 2026-12-30:** rilevate **2 nuove vulnerabilità** di gravità ALTA verificate su fonti ufficiali: `js-yaml` (2). Dettagli nel riepilogo e nelle nuove sezioni in fondo al file.
+
+Ultimo controllo: **2026-12-30** (prima analisi: 2026-10-24; analisi automatica dipendenze npm da lockfile).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -30,6 +32,8 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 
 | Pacchetto | Versione installata | Ambito | N. advisory | Gravità max | Versione corretta minima | Stato |
 |---|---|---|---|---|---|---|
+| `js-yaml` | 4.3.2 | dev | 1 | ALTA (7.5) | 4.3.3 | aperto |
+| `js-yaml` | 4.3.2 | prod | 1 | ALTA (7.5) | 4.3.3 | aperto |
 | `axios` | 1.20.0 | prod | 1 | ALTA (8.2) | 1.21.0 | aperto |
 | `vite` | 6.4.5 | dev | 1 | CRITICA (9.1) · KEV | 6.4.6 | aperto |
 | `node` (runtime Node.js) | 24.18.0 | dev | 4 | ALTA (7.5) | 24.24.0 | aperto |
@@ -1297,3 +1301,33 @@ Data rilevazione: 2026-12-24
 - **GHSA-6746-99mh-37fc / CVE-2026-139876** — Gravità: ALTA (CVSS 4.0: 8.2; CVSS 3.1 su NVD: 5.9) — Versione corretta: **1.21.0**
   - Impatto: Se un attaccante riesce a inquinare `Object.prototype.unsubscribe` (prototype pollution), l'adattatore fetch di `axios` solleva un'eccezione non gestita durante la pulizia di `AbortSignal`, causando il crash del processo Node.js (Denial of Service).
   - Fonti: [GitHub Advisory](https://github.com/advisories/GHSA-6746-99mh-37fc) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-139876)
+
+### `js-yaml` 4.3.2 (dev)
+
+File: `client/package-lock.json`
+
+**Azione consigliata:** aggiornare `js-yaml` almeno a **4.3.3** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o forzare la versione tramite le sostituzioni del gestore di pacchetti), rigenerare il lockfile e rieseguire build e test. Il rischio pratico è più basso perché il pacchetto è usato solo in sviluppo/build.
+
+- **GHSA-2xrw-5p2q-h55j** / CVE-2026-162278 — gravità ALTA (CVSS 7.5)
+  - Pacchetto e versione installata: `js-yaml` 4.3.2
+  - Problema: js-yaml: Uncontrolled Resource Consumption
+  - Impatto: Un documento YAML non attendibile con alias ripetuti nelle chiavi può consumare enormi quantità di CPU e memoria e arrestare il processo.
+  - Versione corretta: 4.3.3
+  - Fonti verificate: [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162278) · [Progetto](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j)
+  - Rilevata il: 2026-12-30
+  - Stato: aperto
+
+### `js-yaml` 4.3.2 (prod)
+
+File: `package-lock.json`
+
+**Azione consigliata:** aggiornare `js-yaml` almeno a **4.3.3** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o forzare la versione tramite le sostituzioni del gestore di pacchetti), rigenerare il lockfile e rieseguire build e test.
+
+- **GHSA-2xrw-5p2q-h55j** / CVE-2026-162278 — gravità ALTA (CVSS 7.5)
+  - Pacchetto e versione installata: `js-yaml` 4.3.2
+  - Problema: js-yaml: Uncontrolled Resource Consumption
+  - Impatto: Un documento YAML non attendibile con alias ripetuti nelle chiavi può consumare enormi quantità di CPU e memoria e arrestare il processo.
+  - Versione corretta: 4.3.3
+  - Fonti verificate: [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-162278) · [Progetto](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j)
+  - Rilevata il: 2026-12-30
+  - Stato: aperto
